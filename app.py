@@ -27,25 +27,18 @@ def connect_sheet():
     ]
 
     creds = Credentials.from_service_account_info(
-        "credentials.json",
+        st.secrets["gcp_service_account"],
         scopes=scopes
     )
 
     client = gspread.authorize(creds)
 
-    spreadsheet = client.open_by_url(
+    sheet = client.open_by_url(
         "https://docs.google.com/spreadsheets/d/1sTfSu3-l-uwcuG5ZHFWr9f52LeyMVxf725PvNEr89cU/edit?gid=1031961666#gid=1031961666"
-    )
+    ).sheet1
 
-    worksheet = spreadsheet.worksheet(
-        "LEVELING_REQUESTS"
-    )
 
-    worksheet = spreadsheet.worksheet(
-        "LEVELING_REQUESTS"
-    )
-
-    return worksheet
+    return sheet
 
 @st.cache_resource
 def connect_tts():
